@@ -79,7 +79,7 @@ var reportTemplate = template.Must(template.New("proof").Funcs(template.FuncMap{
     <h1>Citation recheck</h1>
     <p>Target commit <code class="commit">{{.TargetCommit}}</code></p>
   </header>
-  {{range .Results}}
+  {{- range .Results}}
   <article class="citation" data-status="{{.Status}}">
     <div class="citation-heading">
       <h2>{{.Citation.ID}}</h2>
@@ -104,16 +104,16 @@ var reportTemplate = template.Must(template.New("proof").Funcs(template.FuncMap{
       <h3>Quoted text</h3>
       <pre><code>{{.Citation.Quote}}</code></pre>
     </div>
-    {{if and (eq .Status "invalid_original") .OriginalText}}
+    {{- if and (eq .Status "invalid_original") .OriginalText}}
     <div class="evidence">
       <h3>Text at the cited lines</h3>
       <pre><code>{{.OriginalText}}</code></pre>
     </div>
-    {{end}}
+    {{- end}}
   </article>
-  {{else}}
+  {{- else}}
   <p>No citations supplied.</p>
-  {{end}}
+  {{- end}}
 </main>
 </body>
 </html>

@@ -1,0 +1,15 @@
+# Worker policy
+mode=enabled
+
+# Queue settings
+queue.batch_size=24
+queue.max_pending=64
+
+# Retry behavior
+retry.initial_ms=100
+retry.max_attempts=3
+# Retention
+retention.days=14
+
+# Audit
+audit.enabled=true
